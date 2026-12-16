@@ -1,6 +1,6 @@
-# SpeakEasy
+# JB Speak
 
-Practise speaking out loud and see how it went. SpeakEasy shows your script on a teleprompter that scrolls at the pace you set, records you in the browser, times you, and then measures your pace, your pauses and the life in your voice. Every take gets a score, plain-language feedback and charts, on screen and in a downloadable report. It is made for real situations: job interviews, the one-minute self-introduction at campus placements, a two-minute pitch to investors, a news bulletin, a seminar talk and a call centre call. It runs entirely in the browser: no server, no database, no sign-in. Recordings never leave the device.
+Practise speaking out loud and see how it went. JB Speak shows your script on a teleprompter that scrolls at the pace you set, records you in the browser, times you, and then measures your pace, your pauses and the life in your voice. Every take gets a score, plain-language feedback and charts, on screen and in a downloadable report. It is made for real situations: job interviews, the one-minute self-introduction at campus placements, a two-minute pitch to investors, a news bulletin, a seminar talk and a call centre call. It runs entirely in the browser: no server, no database, no sign-in. Recordings never leave the device.
 
 ## What it does
 
@@ -30,7 +30,7 @@ Recordings are made and analysed in the browser and kept in the browser's own st
 
 ## Where the practice scripts come from
 
-All the practice scripts were written for SpeakEasy. The people, companies, products and news stories in them are invented.
+All the practice scripts were written for JB Speak. The people, companies, products and news stories in them are invented.
 
 ## Methods
 
@@ -42,4 +42,4 @@ All the practice scripts were written for SpeakEasy. The people, companies, prod
 - Pause positions in the script are estimated by matching syllables heard to the syllables of the script, so treat them as close, not exact.
 - Typical rates: conversation and interviews about 120 to 150 words a minute, presentations 110 to 140, news reading about 150 to 170 (each practice script gives its own target).
 
-SpeakEasy measures delivery, not content. It cannot tell whether a word was said correctly; listen to the take as well as reading the numbers.
+JB Speak measures delivery, not content. It cannot tell whether a word was said correctly; listen to the take as well as reading the numbers.

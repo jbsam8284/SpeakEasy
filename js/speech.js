@@ -1,4 +1,4 @@
-/* SpeakEasy maths: reading a script, and measuring a recording from its sound alone.
+/* JB Speak maths: reading a script, and measuring a recording from its sound alone.
    No page code here, so it can be tested on its own with Node.
    Methods: voice activity from the short-time level with an adaptive threshold; pauses as silent gaps
    of 0.25 s or more (De Jong and Bosker 2013); syllables as level peaks in voiced sound

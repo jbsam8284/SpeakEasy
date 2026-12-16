@@ -1,4 +1,4 @@
-/* SpeakEasy ready-made practice scripts. All written for SpeakEasy; the people, companies and news in them are invented.
+/* JB Speak ready-made practice scripts. All written for JB Speak; the people, companies and news in them are invented.
    In a script, a line starting with # is a heading and [text in square brackets] is a cue: both are shown but not read. */
 (function (root) {
   'use strict';

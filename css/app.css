@@ -1,4 +1,4 @@
-/* SpeakEasy styles (same layout as the Lab apps: DecisionLab, RiskLab, MeasureLab, FitLab, EnergyLab and CorpusLab, in azure blue).
+/* JB Speak styles (same layout as the Lab apps: JB Decide, JB Risk, JB Measure, JB Fit, JB Energy and JB Corpus, in azure blue).
    Light and dark themes; dark follows the device unless the user picks one. */
 :root {
   color-scheme: light;
@@ -266,7 +266,7 @@ dialog.sheet::backdrop { background: rgba(0, 0, 0, .45); }
   #step > .report { border: 0; box-shadow: none; margin: 0; }
 }
 
-/* ---------- SpeakEasy parts ---------- */
+/* ---------- JB Speak parts ---------- */
 code { font-size: .9em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
 .guide { background: var(--brand-soft); border-radius: var(--radius); padding: 12px 16px; margin: 12px 0 16px; }
 .guide p { margin: 0; }

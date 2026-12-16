@@ -1,4 +1,4 @@
-/* SpeakEasy charts: plain SVG, no chart library. Colours come from the CSS variables, so they follow light and dark themes. */
+/* JB Speak charts: plain SVG, no chart library. Colours come from the CSS variables, so they follow light and dark themes. */
 (function (root) {
   'use strict';
 

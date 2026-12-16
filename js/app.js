@@ -1,4 +1,4 @@
-/* SpeakEasy app: screens, teleprompter, recording, saving and reports.
+/* JB Speak app: screens, teleprompter, recording, saving and reports.
    The sound measurements live in speech.js, the charts in charts.js, the practice scripts in templates.js. */
 (function () {
   'use strict';
@@ -215,13 +215,13 @@
   function feedback(d, t) {
     var r = t.res, ev = evalTake(d, t), sc = script(d), out = { lines: [], tip: '', grades: {} };
     if (!ev.ok) {
-      out.lines.push(r.reason === 'quiet' ? 'SpeakEasy could hardly hear anything in this take. Check that the right microphone is on and not muted, and move closer to it.' :
-        'SpeakEasy could not tell speech from silence in this take: the sound stayed at about the same level throughout. Record again in a quieter place, closer to the microphone.');
+      out.lines.push(r.reason === 'quiet' ? 'JB Speak could hardly hear anything in this take. Check that the right microphone is on and not muted, and move closer to it.' :
+        'JB Speak could not tell speech from silence in this take: the sound stayed at about the same level throughout. Record again in a quieter place, closer to the microphone.');
       return out;
     }
     ev.card.forEach(function (c) { out.grades[c.key] = c.g; });
     var about = ev.wordsFromScript ? '' : 'about ';
-    var wsrc = ev.wordsFromScript ? 'the ' + n0(sc.wordCount) + ' words of the script' : 'about ' + n0(ev.estWords) + ' words, estimated from the syllables SpeakEasy heard';
+    var wsrc = ev.wordsFromScript ? 'the ' + n0(sc.wordCount) + ' words of the script' : 'about ' + n0(ev.estWords) + ' words, estimated from the syllables JB Speak heard';
     // time
     var diff = r.talk - d.sec;
     out.lines.push('You spoke for <strong>' + clock(r.talk) + '</strong> against a target of ' + clock(d.sec) + (Math.abs(diff) <= d.sec * 0.1 ? ', which is about right.' :
@@ -261,7 +261,7 @@
     if (r.endDrop < -5) vol.push('Your voice dropped by about ' + n0(-r.endDrop) + ' decibels at the ends of phrases, so the last words may be hard to hear.');
     if (r.levelSd > 5) vol.push('Your loudness changed a lot from phrase to phrase.');
     out.lines.push(vol.length ? vol.join(' ') : 'Your volume was clear and steady, including at the ends of phrases.');
-    if (sc.wordCount && t.whole && isFinite(ev.coverage) && ev.coverage < 0.7) out.lines.push('SpeakEasy heard far fewer syllables than the script has. If you left parts out, untick “I read the whole script” so the pace is estimated from the sound.');
+    if (sc.wordCount && t.whole && isFinite(ev.coverage) && ev.coverage < 0.7) out.lines.push('JB Speak heard far fewer syllables than the script has. If you left parts out, untick “I read the whole script” so the pace is estimated from the sound.');
     // one tip: the weakest point
     var order = ['pace', 'time', 'pauses', 'place', 'long', 'voice', 'volume'], worst = null;
     ['bad', 'warn'].some(function (g) { return order.some(function (k) { if (out.grades[k] === g) { worst = k; return true; } return false; }); });
@@ -301,13 +301,13 @@
   }
   function renderHome() {
     current.d = null;
-    document.title = 'SpeakEasy';
+    document.title = 'JB Speak';
     var list = items.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; }), html = [];
     html.push('<section class="hero"><h1>Practise speaking with a teleprompter, then see how you really sounded.</h1>' +
-      '<p>Read your script from a scrolling teleprompter at the pace you choose, with a timer. SpeakEasy records your voice and measures your pace, your pauses and where they fall, the rise and fall of your voice and your volume, then tells you in plain words what to work on next.</p>' +
+      '<p>Read your script from a scrolling teleprompter at the pace you choose, with a timer. JB Speak records your voice and measures your pace, your pauses and where they fall, the rise and fall of your voice and your volume, then tells you in plain words what to work on next.</p>' +
       '<div class="hero-actions"><button type="button" class="primary" data-act="new" data-t="custom">New practice</button>' +
       '<button type="button" class="secondary" data-act="import">Open a practice file</button></div></section>');
-    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install SpeakEasy</strong><p>Add it to your home screen. It works without internet.</p></div><button type="button" class="primary" id="install-main">Install app</button></section>');
+    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install JB Speak</strong><p>Add it to your home screen. It works without internet.</p></div><button type="button" class="primary" id="install-main">Install app</button></section>');
     if (list.length) {
       html.push('<h2 class="section-title">Your practices</h2><ul class="decision-list">');
       list.forEach(function (d) {
@@ -324,24 +324,24 @@
       html.push('<li><button type="button" class="template" data-act="new" data-t="' + t.id + '"><span class="t-mark" aria-hidden="true">' + esc(t.mark) + '</span><strong>' + esc(t.title) + '</strong><span class="muted small">' + esc(t.blurb) + '</span>' +
         (sc.wordCount ? '<span class="small t-meta">' + esc(clock(t.sec) + ' · ' + t.wpm + ' words a minute') + '</span>' : '') + '</button></li>');
     });
-    html.push('</ul><p class="footnote">Your recordings stay on this device. Nothing is uploaded or sent anywhere. The practice scripts were written for SpeakEasy; the people, companies and news in them are invented. <a href="#/about">How SpeakEasy works</a></p>');
+    html.push('</ul><p class="footnote">Your recordings stay on this device. Nothing is uploaded or sent anywhere. The practice scripts were written for JB Speak; the people, companies and news in them are invented. <a href="#/about">How JB Speak works</a></p>');
     main.innerHTML = html.join('');
     refreshInstall();
   }
   function renderAbout() {
     current.d = null;
-    document.title = 'How it works · SpeakEasy';
-    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All practices</a></p><h1>How SpeakEasy works</h1>' +
-      '<p>SpeakEasy listens to the sound of your voice, not to your words. It does not turn speech into text, and nothing is sent to a server: all the measuring happens in your browser.</p>' +
-      '<h2>Speech and silence</h2><p>The recording is cut into frames of 25 milliseconds, every 10 milliseconds, and the loudness of each frame is measured. SpeakEasy finds the level of the background noise (the quietest tenth of the frames) and of your voice (the loudest frames), and sets a line between them: frames above it are speech. Short gaps inside words (under 0.12 seconds) are filled in, and clicks shorter than 0.06 seconds are ignored. You can make it more or less sensitive on the Practise tab.</p>' +
+    document.title = 'How it works · JB Speak';
+    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All practices</a></p><h1>How JB Speak works</h1>' +
+      '<p>JB Speak listens to the sound of your voice, not to your words. It does not turn speech into text, and nothing is sent to a server: all the measuring happens in your browser.</p>' +
+      '<h2>Speech and silence</h2><p>The recording is cut into frames of 25 milliseconds, every 10 milliseconds, and the loudness of each frame is measured. JB Speak finds the level of the background noise (the quietest tenth of the frames) and of your voice (the loudest frames), and sets a line between them: frames above it are speech. Short gaps inside words (under 0.12 seconds) are filled in, and clicks shorter than 0.06 seconds are ignored. You can make it more or less sensitive on the Practise tab.</p>' +
       '<h2>Pauses</h2><p>A pause is a silence of 0.25 seconds or more between stretches of speech. This is the threshold most often used in research on fluency (De Jong and Bosker 2013). A long pause is one of 1.5 seconds or more by default; you can change this for each practice. Silence before your first word and after your last word is not counted.</p>' +
-      '<h2>Time and pace</h2><p>Speaking time runs from your first sound to your last. Pace is words a minute over that time, pauses included, which is how pace is usually quoted. When you read the whole script, the words are counted from the script itself. When you speak freely, or tell SpeakEasy you left parts out, it estimates the words from the syllables it heard. Typical paces: conversation and interviews about 120 to 150 words a minute, presentations 120 to 140, newsreaders about 150 to 170.</p>' +
-      '<h2>Syllables</h2><p>Each syllable has a vowel at its heart, and vowels are the loudest part of speech. SpeakEasy counts peaks in loudness, while the voice is sounding, that stand at least 1.25 decibels above the dip before them and at least 70 milliseconds apart, after the method of De Jong and Wempe (2009). This count is an estimate: it can be off by 10 to 15 percent. SpeakEasy uses it for the pace in each part of your talk, and to place your pauses in the script by counting syllables along it. Syllables in the script are counted by a rule of thumb for English spelling.</p>' +
-      '<h2>Voice variety</h2><p>Pitch is found by autocorrelation (after Boersma 1993): a voiced sound repeats itself every vocal-fold cycle, so SpeakEasy looks for the delay at which each 40 millisecond piece of the sound best matches itself, between 65 and 420 cycles a second. Voice variety is the standard deviation of pitch in semitones around your usual pitch. Lively speech usually varies by 2 to 4 semitones; less than about 1.5 sounds flat.</p>' +
-      '<h2>Volume</h2><p>SpeakEasy reports how loud your voice was (in decibels below the loudest the microphone can record), whether the sound was clipped, how much your loudness changed from phrase to phrase, and how far it fell in the last third of a second of each phrase compared with the rest.</p>' +
+      '<h2>Time and pace</h2><p>Speaking time runs from your first sound to your last. Pace is words a minute over that time, pauses included, which is how pace is usually quoted. When you read the whole script, the words are counted from the script itself. When you speak freely, or tell JB Speak you left parts out, it estimates the words from the syllables it heard. Typical paces: conversation and interviews about 120 to 150 words a minute, presentations 120 to 140, newsreaders about 150 to 170.</p>' +
+      '<h2>Syllables</h2><p>Each syllable has a vowel at its heart, and vowels are the loudest part of speech. JB Speak counts peaks in loudness, while the voice is sounding, that stand at least 1.25 decibels above the dip before them and at least 70 milliseconds apart, after the method of De Jong and Wempe (2009). This count is an estimate: it can be off by 10 to 15 percent. JB Speak uses it for the pace in each part of your talk, and to place your pauses in the script by counting syllables along it. Syllables in the script are counted by a rule of thumb for English spelling.</p>' +
+      '<h2>Voice variety</h2><p>Pitch is found by autocorrelation (after Boersma 1993): a voiced sound repeats itself every vocal-fold cycle, so JB Speak looks for the delay at which each 40 millisecond piece of the sound best matches itself, between 65 and 420 cycles a second. Voice variety is the standard deviation of pitch in semitones around your usual pitch. Lively speech usually varies by 2 to 4 semitones; less than about 1.5 sounds flat.</p>' +
+      '<h2>Volume</h2><p>JB Speak reports how loud your voice was (in decibels below the loudest the microphone can record), whether the sound was clipped, how much your loudness changed from phrase to phrase, and how far it fell in the last third of a second of each phrase compared with the rest.</p>' +
       '<h2>Score</h2><p>Each point on the scorecard counts 1 if it is good, 0.6 if it needs a check and 0.2 if it needs work, and the score is the average out of 100. Time and pace are good within 10 percent of the target and need a check within 20 percent. Pausing is good when there are between 4 and 16 words between pauses. Where you paused is good when at least 60 percent of pauses fall at punctuation or a line end.</p>' +
-      '<h2>Recording</h2><p>The microphone is recorded at 16,000 samples a second, which keeps all of the speech, and kept in your browser’s storage on this device, for the last ' + KEEP_AUDIO + ' takes of each practice. You can play a take, click a pause to hear it, and download the recording as a WAV file. You can also open a recording made on another app (MP3, M4A, WAV, OGG or WebM) and SpeakEasy will measure it the same way.</p>' +
-      '<p class="muted">SpeakEasy measures sound. A good score shows good delivery, not good content: ask a listener what they understood too.</p></article>';
+      '<h2>Recording</h2><p>The microphone is recorded at 16,000 samples a second, which keeps all of the speech, and kept in your browser’s storage on this device, for the last ' + KEEP_AUDIO + ' takes of each practice. You can play a take, click a pause to hear it, and download the recording as a WAV file. You can also open a recording made on another app (MP3, M4A, WAV, OGG or WebM) and JB Speak will measure it the same way.</p>' +
+      '<p class="muted">JB Speak measures sound. A good score shows good delivery, not good content: ask a listener what they understood too.</p></article>';
   }
   function itemHeader(d, step) {
     var tabs = STEPS.map(function (s, i) {
@@ -364,7 +364,7 @@
   var STEP_FN = {};
   function renderItem(d, step) {
     current.d = d; current.step = step;
-    document.title = d.title + ' · SpeakEasy';
+    document.title = d.title + ' · JB Speak';
     main.innerHTML = itemHeader(d, step) + '<div id="step" class="step step-' + step + '"></div>' + (step === 'practice' ? '' : stepNav(d, step));
     renderStep();
     var act = main.querySelector('.tab.active');
@@ -383,7 +383,7 @@
   // Script
   function scriptStats(d) {
     var sc = script(d);
-    if (!sc.wordCount) return '<p class="muted small">No script yet. You can still record yourself speaking freely: SpeakEasy will estimate your words from the sound.</p>';
+    if (!sc.wordCount) return '<p class="muted small">No script yet. You can still record yourself speaking freely: JB Speak will estimate your words from the sound.</p>';
     var t = sc.wordCount / d.wpm * 60;
     return tiles([
       { label: 'Words to read', value: n0(sc.wordCount), sub: plural(sc.sentences, 'sentence', 'sentences') + (sc.cues ? ' · ' + plural(sc.cues, 'cue', 'cues') : '') },
@@ -407,7 +407,7 @@
   // Practise: teleprompter, timer and recording
   function prompterText(d) {
     var sc = script(d), h = [];
-    if (!sc.wordCount) return '<p class="p-empty">No script: speak freely. The timer runs, and if recording is on, SpeakEasy listens and measures your pace and pauses.</p>';
+    if (!sc.wordCount) return '<p class="p-empty">No script: speak freely. The timer runs, and if recording is on, JB Speak listens and measures your pace and pauses.</p>';
     sc.blocks.forEach(function (b) {
       if (b.kind === 'gap') return;
       if (b.kind === 'head') { h.push('<p class="p-head">' + esc(b.text) + '</p>'); return; }
@@ -443,7 +443,7 @@
       '<button type="button" class="primary stop" id="pr-stop" data-act="pr-stop" hidden>■ Finish</button>' +
       '<button type="button" class="secondary" id="pr-full" data-act="pr-full">Full screen</button></div></div></div>' +
       '<p class="small muted keys">Keys: Space to pause or go on, ↑ and ↓ to change the pace, ← and → to move back or forward, Esc to finish. In full screen, tap the text to pause.</p>' +
-      '<section class="card"><h2>Measure a recording you already have</h2><p class="small muted">Recorded yourself on your phone’s voice recorder, or have a video’s sound? Open it here (MP3, M4A, WAV, OGG or WebM) and SpeakEasy measures it against this script and these targets.</p>' +
+      '<section class="card"><h2>Measure a recording you already have</h2><p class="small muted">Recorded yourself on your phone’s voice recorder, or have a video’s sound? Open it here (MP3, M4A, WAV, OGG or WebM) and JB Speak measures it against this script and these targets.</p>' +
       '<div class="btn-row"><button type="button" class="secondary" data-act="open-audio">Open a recording</button>' +
       '<div class="field inline"><span>Microphone sensitivity</span>' + seg('sens', d.sens, [[0.8, 'Low'], [1, 'Normal'], [1.25, 'High']]) + '</div></div>' +
       '<p class="small muted">Use Low in a noisy room if background noise is taken for speech, and High if quiet words are missed.</p></section>';
@@ -512,7 +512,7 @@
       P.pos = Math.min(P.pos, P.words.length);
       placeText();
       updateTimer();
-      if (P.rec && P.elapsed >= MAX_REC) { toast('Recording stopped at ' + (MAX_REC / 60) + ' minutes, the longest take SpeakEasy keeps.'); finishRun(); return; }
+      if (P.rec && P.elapsed >= MAX_REC) { toast('Recording stopped at ' + (MAX_REC / 60) + ' minutes, the longest take JB Speak keeps.'); finishRun(); return; }
     }
     P.raf = requestAnimationFrame(tick);
   }
@@ -855,7 +855,7 @@
   // Report
   function reportBody(d) {
     var t = selTake(d), sc = script(d), parts = [];
-    parts.push('<header class="r-head"><p class="r-brand">SpeakEasy report</p><h1>' + esc(d.title) + '</h1><p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + esc(plural(d.takes.length, 'take', 'takes')) +
+    parts.push('<header class="r-head"><p class="r-brand">JB Speak report</p><h1>' + esc(d.title) + '</h1><p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + esc(plural(d.takes.length, 'take', 'takes')) +
       ' · target ' + clock(d.sec) + ' at ' + d.wpm + ' words a minute</p></header>');
     if (!t) { parts.push('<p>No takes yet.</p>'); return '<article class="report">' + parts.join('') + '</article>'; }
     var ev = evalTake(d, t), fb = feedback(d, t);
@@ -876,14 +876,14 @@
       parts.push('<section><h2>Progress over takes</h2>' + plainBox(progressWords(d, ok)) + C.trend(ok, d.wpm) + takesTable(d, rows, true) + '</section>');
     }
     if (sc.wordCount) parts.push('<section><h2>Script</h2><p class="small muted">' + n0(sc.wordCount) + ' words' + (sc.cues ? ', ' + plural(sc.cues, 'cue', 'cues') : '') + '.</p><div class="script-plain">' + esc(d.script).replace(/\n/g, '<br>') + '</div></section>');
-    parts.push('<footer class="r-foot"><p>Made with SpeakEasy. Speech and pauses are found from the loudness of the sound (pauses are silences of 0.25 s or more); syllables are counted as loudness peaks in voiced sound after De Jong and Wempe (2009); pitch by autocorrelation after Boersma (1993). Pace counts the words of the script when the whole script was read, and is otherwise estimated from the syllables. Pause positions in the script are estimates. ' +
-      (d.example ? 'The practice script was written for SpeakEasy; the people, companies and news in it are invented. ' : '') + 'SpeakEasy measures delivery, not content.</p></footer>');
+    parts.push('<footer class="r-foot"><p>Made with JB Speak. Speech and pauses are found from the loudness of the sound (pauses are silences of 0.25 s or more); syllables are counted as loudness peaks in voiced sound after De Jong and Wempe (2009); pitch by autocorrelation after Boersma (1993). Pace counts the words of the script when the whole script was read, and is otherwise estimated from the syllables. Pause positions in the script are estimates. ' +
+      (d.example ? 'The practice script was written for JB Speak; the people, companies and news in it are invented. ' : '') + 'JB Speak measures delivery, not content.</p></footer>');
     return '<article class="report">' + parts.join('') + '</article>';
   }
   STEP_FN.report = function (d) {
     return '<div class="btn-row report-actions"><button type="button" class="primary" data-act="report-download">Download report</button><button type="button" class="secondary" data-act="print">Print or save as PDF</button>' +
       '<button type="button" class="secondary" data-act="csv">Download results (CSV)</button><button type="button" class="secondary" data-act="export">Save practice as a file</button></div>' +
-      '<p class="small muted">The report covers the take chosen on the Results tab' + (d.takes.length > 1 ? ' and your progress over all takes' : '') + '. It is a web page you can open on any device, email or print. The practice file keeps the script, targets and results (not the recordings) and opens again in SpeakEasy.</p>' + reportBody(d);
+      '<p class="small muted">The report covers the take chosen on the Results tab' + (d.takes.length > 1 ? ' and your progress over all takes' : '') + '. It is a web page you can open on any device, email or print. The practice file keeps the script, targets and results (not the recordings) and opens again in JB Speak.</p>' + reportBody(d);
   };
   var reportCss = null;
   function getReportCss() {
@@ -891,7 +891,7 @@
     return fetch('css/report.css').then(function (r) { return r.text(); }).then(function (t) { reportCss = t; return t; });
   }
   function csvAll(d) {
-    var rows = [['SpeakEasy', d.title], ['Target pace (words a minute)', d.wpm], ['Target time (s)', d.sec], ['Long pause from (s)', d.longPause], [],
+    var rows = [['JB Speak', d.title], ['Target pace (words a minute)', d.wpm], ['Target time (s)', d.sec], ['Long pause from (s)', d.longPause], [],
       ['Take', 'Date', 'Source', 'Whole script', 'Speaking time (s)', 'Pace (words a minute)', 'Words counted from', 'Pauses', 'Long pauses', 'Pauses at punctuation', 'Pauses in a phrase', 'Words between pauses', 'Time in pauses (%)', 'Syllables heard', 'Usual pitch (Hz)', 'Voice variety (semitones)', 'Voice level (dB)', 'End of phrase drop (dB)', 'Score']];
     d.takes.forEach(function (t) {
       var ev = evalTake(d, t), r = t.res;
@@ -910,7 +910,7 @@
     var d = current.d, path = t.getAttribute('data-path');
     if (!d || !path) return;
     var kind = t.getAttribute('data-kind');
-    if (path === 'title') { d.title = t.value.slice(0, 120) || 'Speaking practice'; document.title = d.title + ' · SpeakEasy'; touch(d); return; }
+    if (path === 'title') { d.title = t.value.slice(0, 120) || 'Speaking practice'; document.title = d.title + ' · JB Speak'; touch(d); return; }
     if (kind === 'script') {
       d.script = t.value.slice(0, MAX_SCRIPT); touch(d);
       var st = document.getElementById('script-stats'); if (st) st.innerHTML = scriptStats(d);
@@ -1050,7 +1050,7 @@
     else if (act === 'print') window.print();
     else if (act === 'report-download' && d) {
       getReportCss().then(function (css) {
-        var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · SpeakEasy report</title><style>' + css + '</style></head><body>' + reportBody(d) + '</body></html>';
+        var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · JB Speak report</title><style>' + css + '</style></head><body>' + reportBody(d) + '</body></html>';
         download(slug(d.title) + '-report.html', html, 'text/html');
       }).catch(function () { toast('The report could not be made. Try again.'); });
     }
@@ -1081,7 +1081,7 @@
     var file = e.target.files && e.target.files[0];
     e.target.value = '';
     if (!file) return;
-    if (file.size > 8e6) { toast('That file is too large to be a SpeakEasy practice.'); return; }
+    if (file.size > 8e6) { toast('That file is too large to be a JB Speak practice.'); return; }
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -1092,7 +1092,7 @@
         d.takes.forEach(function (t) { t.audio = false; });
         if (find(d.id)) d.id = uid();
         items.push(d); save(); toast('Opened “' + d.title + '”.'); go('#/p/' + d.id + '/' + (d.takes.length ? 'results' : 'script'));
-      } catch (err) { toast('That file is not a SpeakEasy practice.'); }
+      } catch (err) { toast('That file is not a JB Speak practice.'); }
     };
     reader.readAsText(file);
   });

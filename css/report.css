@@ -1,4 +1,4 @@
-/* SpeakEasy report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
+/* JB Speak report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
 .report {
   --border: #dbe3eb; --text: #18202a; --text-2: #56616e; --soft: #ebf0f5; --brand: #0a5fa8; --brand-soft: #e2eef9;
   --ok: #0a7a2f; --warn: #a35200; --bad: #b3261e; --surface: #fff; --surface-2: #ebf0f5;
@@ -80,7 +80,7 @@
   .report .tile, .report .plain-words, .report .chart-box { break-inside: avoid; }
 }
 
-/* SpeakEasy parts in the report */
+/* JB Speak parts in the report */
 .report .summary { display: flex; gap: 18px; align-items: center; margin: 8px 0; }
 .report .ring-box, .report .ring { width: 104px; height: 104px; flex: none; display: block; }
 .report .ring-bg { fill: none; stroke: var(--soft); stroke-width: 10; }
