@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpeakEasy</title>
+<meta name="description" content="SpeakEasy: a teleprompter with in-browser recording, a timer and feedback on pace, pauses and voice for interviews, pitches, news reading, seminars and calls. In your browser, offline; recordings stay on your device.">
+<meta name="theme-color" content="#0a5fa8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SpeakEasy">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/report.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('se-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<script defer src="js/speech.js"></script>
+<script defer src="js/charts.js"></script>
+<script defer src="js/templates.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <img src="icons/icon-192.png" alt="" width="30" height="30">
+    <span>SpeakEasy</span>
+  </a>
+  <div class="tools">
+    <button type="button" id="install-top" class="tool" hidden>Install</button>
+    <button type="button" id="theme" class="tool">Auto</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <p class="muted">Loading…</p>
+</main>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<input type="file" id="txt-file" accept=".txt,text/plain" hidden>
+<input type="file" id="audio-file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm" hidden>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="busy" class="busy" role="status" aria-live="polite" hidden><div><span class="spinner" aria-hidden="true"></span><p>Working…</p></div></div>
+<dialog id="ios-install" class="sheet" aria-labelledby="ios-install-title">
+  <h2 id="ios-install-title">Install on iPhone or iPad</h2>
+  <ol>
+    <li>Tap the <strong>Share</strong> button (the square with an arrow pointing up) in the browser bar.</li>
+    <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+    <li>Tap <strong>Add</strong>. SpeakEasy appears on your home screen and works offline.</li>
+  </ol>
+  <form method="dialog"><button class="primary" type="submit">OK</button></form>
+</dialog>
+<noscript><p class="notice-noscript">SpeakEasy needs JavaScript turned on.</p></noscript>
+</body>
+</html>
