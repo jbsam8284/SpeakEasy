@@ -2,7 +2,7 @@
   "name": "JB Speak",
   "short_name": "JB Speak",
   "description": "Teleprompter, recording, timer and feedback on pace and pauses for interviews, pitches, news reading, seminars and calls. In your browser; recordings stay on your device.",
-  "id": "./",
+  "id": "/SpeakEasy/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
